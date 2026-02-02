@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine ❤️</title>
+  <style>
+  body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: pink;
+  }
+  h1 {
+    margin-top: 50px;
+    color: red;
+  }
+  button {
+    font-size: 20px;
+    padding: 15px 30px;
+    margin: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  #yes {
+    background: red;
+    color: white;
+  }
+  #no {
+    background: gray;
+    color: white;
+  }
+  .emoji {
+    position: absolute;
+    font-size: 30px;
+    animation: floatUp 2s ease forwards;
+  }
+  @keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-200px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <h1>Will you be my Valentine? 💖</h1>
+  <button id="yes">YES</button>
+  <button id="no">NO</button>
+  <script>
+  const yesBtn = document.getElementById("yes");
+  const noBtn = document.getElementById("no");
+
+  noBtn.addEventListener("click", () => {
+    // YES grows bigger, NO shrinks
+    yesBtn.style.fontSize = 
+      (parseInt(window.getComputedStyle(yesBtn).fontSize) + 5) + "px";
+    noBtn.style.fontSize = 
+      Math.max(parseInt(window.getComputedStyle(noBtn).fontSize) - 2, 10) + "px";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    // Floating hearts
+    for (let i = 0; i < 15; i++) {
+      const heart = document.createElement("div");
+      heart.className = "emoji";
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = window.innerHeight + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 2000);
+    }
+
+    // Confetti celebration
+    for (let i = 0; i < 50; i++) {
+      const confetti = document.createElement("div");
+      confetti.className = "emoji";
+      confetti.innerText = "🎉";
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.top = window.innerHeight + "px";
+      document.body.appendChild(confetti);
+
+      setTimeout(() => confetti.remove(), 2000);
+    }
+
+    alert("Yay! 💕 She said YES!");
+  });
+</script>
+</body>
+</html>
